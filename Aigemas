@@ -1,0 +1,2858 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AiGemas - المتجر الرقمي الأكثر تطوراً</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #564FD8;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --dark: #1A1A2E;
+            --darker: #0F0F1B;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+            --success: #2ECC71;
+            --warning: #F39C12;
+            --danger: #E74C3C;
+            --gradient: linear-gradient(135deg, var(--primary), var(--accent));
+            --gradient-secondary: linear-gradient(135deg, var(--secondary), #FF9A8B);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.2);
+            --radius: 20px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #0F0F1B 0%, #1A1A2E 100%);
+            color: var(--light);
+            line-height: 1.7;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* تصميم الهيدر */
+        .header {
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            background: rgba(15, 15, 27, 0.95);
+            box-shadow: var(--shadow);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .logo-text {
+            position: relative;
+        }
+
+        .logo-text h1 {
+            font-size: 1.6rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .logo-text span {
+            font-size: 0.9rem;
+            color: var(--gray);
+            display: block;
+        }
+
+        .development-banner {
+            position: absolute;
+            top: -20px;
+            right: 0;
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            animation: bounce 2s infinite;
+            box-shadow: 0 5px 15px rgba(255, 101, 132, 0.4);
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.7rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .user-info:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .user-name {
+            font-weight: 500;
+        }
+
+        .cart-btn {
+            position: relative;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        .cart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.4);
+        }
+
+        .cart-count {
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* تصميم البطل */
+        .hero {
+            padding: 12rem 5% 8rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(108, 99, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 101, 132, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(54, 209, 220, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        /* تصميم الأزرار */
+        .btn {
+            padding: 1rem 2.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 10px 30px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(108, 99, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .btn-sm {
+            padding: 0.8rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* تصميم الأقسام */
+        .section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* تصميم الأقسام الفرعية */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .category-tab:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .category-tab.active {
+            background: var(--gradient);
+            border-color: transparent;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        .category-content {
+            display: none;
+        }
+
+        .category-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تصميم المنتجات */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(108, 99, 255, 0.3);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(255, 101, 132, 0.4);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.7), rgba(54, 209, 220, 0.7));
+        }
+
+        .product-content {
+            padding: 2rem;
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .product-description {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .product-stock {
+            font-size: 0.9rem;
+            color: var(--success);
+            background: rgba(46, 204, 113, 0.1);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .product-actions .btn {
+            flex: 1;
+            padding: 0.8rem 1.5rem;
+            font-size: 0.9rem;
+            justify-content: center;
+        }
+
+        /* تصميم طرق الدفع */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .payment-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .payment-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(108, 99, 255, 0.3);
+            box-shadow: var(--shadow);
+        }
+
+        .payment-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .payment-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .payment-description {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* تصميم الميزات */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(108, 99, 255, 0.3);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+            color: white;
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .feature-description {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        /* تصميم الفوتر */
+        .footer {
+            background: rgba(15, 15, 27, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 5rem 5% 2rem;
+            margin-top: 5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-column h3 {
+            color: white;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* تصميم زر التليجرام العائم */
+        .telegram-float {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            background: #0088cc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 10px 25px rgba(0, 136, 204, 0.4);
+            z-index: 1000;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        .telegram-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(0, 136, 204, 0.6);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 136, 204, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(0, 136, 204, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 136, 204, 0);
+            }
+        }
+
+        /* تصميم المودال */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(26, 26, 46, 0.95);
+            border-radius: var(--radius);
+            padding: 3rem;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        /* تصميم سلة التسوق */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .cart-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(26, 26, 46, 0.95);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .cart-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: white;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50px;
+            padding: 0.3rem;
+        }
+
+        .quantity-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        .quantity {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .remove-item {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .remove-item:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: white;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .cart-actions .btn {
+            flex: 1;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 3rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .empty-cart-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* تصميم رسالة الدفع */
+        .payment-instructions {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-right: 4px solid var(--primary);
+        }
+
+        .payment-instructions h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .payment-instructions ol {
+            padding-right: 1.5rem;
+        }
+
+        .payment-instructions li {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .payment-number {
+            background: var(--gradient);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-block;
+            margin: 0.5rem 0;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        /* تصميم صفحة الطلبات */
+        .orders-section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .order-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .order-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(108, 99, 255, 0.3);
+            box-shadow: var(--shadow);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .order-id {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .order-status {
+            background: var(--success);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .order-details {
+            margin-bottom: 1.5rem;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* تصميم مودال التأكيد */
+        .confirm-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .confirm-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(26, 26, 46, 0.95);
+            border-radius: var(--radius);
+            padding: 3rem;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .confirm-icon {
+            font-size: 4rem;
+            color: var(--warning);
+            margin-bottom: 1.5rem;
+        }
+
+        .confirm-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .confirm-message {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .confirm-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* تصميم صفحة الإيداع */
+        .deposit-section {
+            padding: 6rem 5%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .deposit-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .deposit-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .deposit-steps::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            right: 0;
+            left: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        .deposit-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        .step-active .step-number {
+            background: var(--gradient);
+            transform: scale(1.1);
+        }
+
+        .step-text {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .step-active .step-text {
+            color: white;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .order-summary {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: white;
+            text-align: center;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* تصميم الاستجابة */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .deposit-steps {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .deposit-steps::before {
+                display: none;
+            }
+
+            .category-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 10rem 5% 6rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .product-actions {
+                flex-direction: column;
+            }
+
+            .cart-actions {
+                flex-direction: column;
+            }
+
+            .confirm-actions {
+                flex-direction: column;
+            }
+
+            .deposit-card {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section {
+                padding: 4rem 5%;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-methods, .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .development-banner {
+                font-size: 0.7rem;
+                padding: 0.3rem 0.8rem;
+            }
+        }
+
+        /* تأثيرات إضافية */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 15, 27, 0.8);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        /* تصميم العداد */
+        .counter-badge {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        /* تصميم مؤشر التحميل */
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <div class="logo-text">
+                    <div class="development-banner">🛠️ المتجر قيد التطوير إلى تحديثات قربيا 🛠️</div>
+                    <h1>متجرAiGemas</h1>
+                    <span>متجرك بين يديك</span>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home" class="active">الرئيسية</a></li>
+                <li><a href="#products">المنتجات</a></li>
+                <li><a href="#payment">طرق الدفع</a></li>
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#orders">طلباتي</a></li>
+                <li><a href="#support">الدعم</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="cart-btn" id="cartButton">
+                    <i class="fas fa-shopping-cart"></i>
+                    السلة <span class="cart-count">0</span>
+                </button>
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-name">متجرك بين يديك</div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- البطل -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>المتجر الرقمي الأكثر تطوراً</h1>
+            <p>اكتشف عالم البطاقات الرقمية، العملات، والاشتراكات بأفضل الأسعار وأسرع خدمة توصيل في العالم العربي</p>
+            
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary">
+                    <i class="fas fa-shopping-bag"></i>
+                    تصفح المنتجات
+                </a>
+                <a href="#payment" class="btn btn-secondary">
+                    <i class="fas fa-credit-card"></i>
+                    طرق الدفع
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- المنتجات -->
+    <section class="section" id="products">
+        <div class="section-header">
+            <h2 class="section-title">منتجاتنا المميزة</h2>
+            <p class="section-subtitle">استمتع بأفضل المنتجات الرقمية بأعلى جودة وأسرع توصيل</p>
+        </div>
+
+        <div class="category-tabs">
+            <div class="category-tab active" data-category="games">
+                <i class="fas fa-gamepad"></i>
+                شحن الألعاب
+            </div>
+            <div class="category-tab" data-category="cards">
+                <i class="fas fa-credit-card"></i>
+                البطاقات
+            </div>
+            <div class="category-tab" data-category="apps">
+                <i class="fas fa-mobile-alt"></i>
+                شحن التطبيقات
+            </div>
+            <div class="category-tab" data-category="balance">
+                <i class="fas fa-wallet"></i>
+                شحن الرصيد
+            </div>
+        </div>
+
+        <!-- مؤشر التحميل -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p>جاري تحميل الأسعار من المتجر...</p>
+        </div>
+
+        <!-- قسم شحن الألعاب -->
+        <div class="category-content active" id="games-content">
+            <div class="products-grid" id="gamesGrid">
+                <!-- سيتم إضافة المنتجات ديناميكياً -->
+            </div>
+        </div>
+
+        <!-- قسم البطاقات -->
+        <div class="category-content" id="cards-content">
+            <div class="products-grid" id="cardsGrid">
+                <!-- سيتم إضافة المنتجات ديناميكياً -->
+            </div>
+        </div>
+
+        <!-- قسم شحن التطبيقات -->
+        <div class="category-content" id="apps-content">
+            <div class="products-grid" id="appsGrid">
+                <!-- سيتم إضافة المنتجات ديناميكياً -->
+            </div>
+        </div>
+
+        <!-- قسم شحن الرصيد -->
+        <div class="category-content" id="balance-content">
+            <div class="products-grid" id="balanceGrid">
+                <!-- سيتم إضافة المنتجات ديناميكياً -->
+            </div>
+        </div>
+    </section>
+
+    <!-- طرق الدفع -->
+    <section class="section" id="payment">
+        <div class="section-header">
+            <h2 class="section-title">طرق الدفع المتاحة</h2>
+            <p class="section-subtitle">ندعم مجموعة متنوعة من طرق الدفع لراحتك وأمانك</p>
+        </div>
+
+        <div class="payment-methods">
+            <!-- طريقة دفع 1 -->
+            <div class="payment-card fade-in">
+                <div class="payment-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <h3 class="payment-name">سيريتل كاش</h3>
+                <p class="payment-description">ادفع بسهولة وأمان عبر محفظة سيريتل كاش يرجى نسخ الرقم ملاحضة التحويل اليدوي </p>
+                <div class="payment-number">0995579613</div>
+                <button class="btn btn-primary" onclick="selectPayment('syr-tel')">اختيار هذه الطريقة</button>
+            </div>
+
+            <!-- طريقة دفع 2 -->
+            <div class="payment-card fade-in">
+                <div class="payment-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <h3 class="payment-name">شام كاش</h3>
+                <p class="payment-description">استخدم محفظة شام كاش للدفع السريع والآمن مع تأكيد فوري للعملية انسخ الرابط وقم بدفع</p>
+                <p style="color: var(--warning); margin: 1rem 0;">78e4f3f74b0e95cdfe84477e09d137ed</p>
+                <button class="btn btn-primary" onclick="selectPayment('sham')">اختيار هذه الطريقة</button>
+            </div>
+
+            <!-- طريقة دفع 3 -->
+            <div class="payment-card fade-in">
+                <div class="payment-icon">
+                    <i class="fab fa-telegram"></i>
+                </div>
+                <h3 class="payment-name">الدفع عبر تليجرام</h3>
+                <p class="payment-description">تواصل معنا مباشرة عبر تليجرام لإتمام عملية الدفع بشكل آمن وسريع</p>
+                <button class="btn btn-primary" onclick="selectPayment('telegram')">اختيار هذه الطريقة</button>
+            </div>
+        </div>
+
+        <!-- رسالة الدفع -->
+        <div class="payment-instructions">
+            <h4><i class="fas fa-info-circle"></i> تعليمات الشراء</h4>
+            <ol>
+                <li>أضف المنتجات التي تريدها إلى سلة التسوق</li>
+                <li>اضغط على زر إتمام الشراء وسيتم فتح تطبيق تليجرام</li>
+                <li>قم بتحويل المبلغ إلى الرقم التالي:</li>
+                <div class="payment-number">0995579613</div>
+                <li>أرسل إشعار التحويل عبر تليجرام مع رقم الطلب</li>
+                <li>سيتم إرسال المنتج بعد التاكد </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- الميزات -->
+    <section class="section" id="features">
+        <div class="section-header">
+            <h2 class="section-title">لماذا AiGemas؟</h2>
+            <p class="section-subtitle">نقدم لك تجربة تسوق رقمية فريدة لا مثيل لها</p>
+        </div>
+
+        <div class="features-grid">
+            <!-- ميزة 1 -->
+            <div class="feature-card fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="feature-title">توصيل فوري</h3>
+                <p class="feature-description">استلم منتجاتك فوراً</p>
+            </div>
+
+            <!-- ميزة 2 -->
+            <div class="feature-card fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="feature-title">دفع آمن</h3>
+                <p class="feature-description">أنظمة دفع مشفرة وآمنة مع حماية متقدمة لبياناتك وخصوصيتك المالية</p>
+            </div>
+
+            <!-- ميزة 3 -->
+            <div class="feature-card fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 class="feature-title">دعم فني 24/7</h3>
+                <p class="feature-description">فريق دعم فني محترف متاح على مدار الساعة لمساعدتك في أي وقت تحتاجه</p>
+            </div>
+
+            <!-- ميزة 4 -->
+            <div class="feature-card fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <h3 class="feature-title">أسعار منافسة</h3>
+                <p class="feature-description">أفضل الأسعار في السوق مع عروض وخصومات حصرية ومميزة باستمرار</p>
+            </div>
+
+            <!-- ميزة 5 -->
+            <div class="feature-card fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h3 class="feature-title">عروض حصرية</h3>
+                <p class="feature-description">احصل على عروض وهدايا حصرية لعملائنا الدائمين مع برنامج المكافآت</p>
+            </div>
+
+            <!-- ميزة 6 -->
+            <div class="feature-card fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-sync"></i>
+                </div>
+                <h3 class="feature-title">تجديد تلقائي</h3>
+                <p class="feature-description">نظام تجديد تلقائي للاشتراكات مع إشعارات مسبقة قبل انتهاء الصلاحية</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة الإيداع -->
+    <section class="deposit-section" id="deposit">
+        <div class="section-header">
+            <h2 class="section-title">إيداع الأموال</h2>
+            <p class="section-subtitle">اتبع الخطوات التالية لإتمام عملية الإيداع بنجاح</p>
+        </div>
+
+        <div class="deposit-card">
+            <div class="deposit-steps">
+                <div class="deposit-step step-active">
+                    <div class="step-number">1</div>
+                    <div class="step-text">إدخال البيانات</div>
+                </div>
+                <div class="deposit-step">
+                    <div class="step-number">2</div>
+                    <div class="step-text">تأكيد العملية</div>
+                </div>
+                <div class="deposit-step">
+                    <div class="step-number">3</div>
+                    <div class="step-text">إتمام الشراء</div>
+                </div>
+            </div>
+
+            <div id="depositStep1">
+                <div class="order-summary">
+                    <h3 class="summary-title">تفاصيل طلبك</h3>
+                    <div id="depositOrderItems">
+                        <!-- سيتم ملؤها ديناميكياً -->
+                    </div>
+                    <div class="summary-total">
+                        <span>المجموع الكلي:</span>
+                        <span id="depositOrderTotal">0</span> <span>ليرة سورية</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">رقم العملية أو الإشعار</label>
+                    <input type="text" class="form-input" id="transactionId" placeholder="أدخل رقم العملية من إشعار الدفع">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">رقم هاتفك</label>
+                    <input type="text" class="form-input" id="userPhone" placeholder="أدخل رقم هاتفك للتواصل">
+                </div>
+
+                <div class="payment-instructions">
+                    <h4><i class="fas fa-info-circle"></i> تعليمات الإيداع</h4>
+                    <ol>
+                        <li>قم بتحويل المبلغ إلى الرقم: <span class="payment-number">0995579613</span></li>
+                        <li>احفظ رقم العملية من إشعار الدفع</li>
+                        <li>أدخل رقم العملية ورقم هاتفك في الحقول أعلاه</li>
+                        <li>اضغط على زر "تأكيد الإيداع" للمتابعة</li>
+                    </ol>
+                </div>
+
+                <div class="confirm-actions">
+                    <button class="btn btn-primary" id="confirmDeposit">
+                        <i class="fas fa-check-circle"></i> تأكيد الإيداع
+                    </button>
+                    <button class="btn btn-secondary" id="cancelDeposit">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                </div>
+            </div>
+
+            <div id="depositStep2" style="display: none;">
+                <div class="confirm-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3 class="confirm-title">تم تأكيد الإيداع بنجاح</h3>
+                <div class="order-summary">
+                    <h3 class="summary-title">تفاصيل طلبك</h3>
+                    <div id="confirmedOrderItems">
+                        <!-- سيتم ملؤها ديناميكياً -->
+                    </div>
+                    <div class="summary-total">
+                        <span>المجموع الكلي:</span>
+                        <span id="confirmedOrderTotal">0</span> <span>ليرة سورية</span>
+                    </div>
+                </div>
+                <div class="payment-instructions">
+                    <h4><i class="fas fa-info-circle"></i> معلومات الإيداع</h4>
+                    <p><strong>رقم العملية:</strong> <span id="confirmedTransactionId"></span></p>
+                    <p><strong>رقم الهاتف:</strong> <span id="confirmedUserPhone"></span></p>
+                    <p><strong>رقم الطلب:</strong> <span id="confirmedOrderId"></span></p>
+                </div>
+                <p class="confirm-message">
+                    تم تأكيد عملية الإيداع بنجاح. سيتم التواصل معك عبر واتساب أو تليجرام خلال دقائق لتأكيد استلام المبلغ وإرسال المنتجات.
+                </p>
+                <div class="confirm-actions">
+                    <button class="btn btn-primary" id="completeOrder">
+                        <i class="fab fa-telegram"></i> التواصل عبر تليجرام
+                    </button>
+                    <button class="btn btn-secondary" id="backToStep1">
+                        <i class="fas fa-arrow-left"></i> العودة للخطوة السابقة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة الطلبات -->
+    <section class="orders-section" id="orders">
+        <div class="section-header">
+            <h2 class="section-title">طلباتي</h2>
+            <p class="section-subtitle">تابع حالة طلباتك وتاريخ مشترياتك</p>
+        </div>
+
+        <div class="orders-grid" id="ordersGrid">
+            <!-- سيتم إضافة الطلبات ديناميكياً -->
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer" id="support">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>AiGemas</h3>
+                <p>المتجر الرقمي الأكثر تطوراً في العالم العربي، نقدم لك أفضل المنتجات الرقمية بأعلى جودة وأسرع خدمة توصيل.</p>
+                <div class="social-links" style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <a href="#" style="color: rgba(255,255,255,0.7); font-size: 1.5rem;"><i class="fab fa-telegram"></i></a>
+                    <a href="#" style="color: rgba(255,255,255,0.7); font-size: 1.5rem;"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" style="color: rgba(255,255,255,0.7); font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color: rgba(255,255,255,0.7); font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="#products"><i class="fas fa-shopping-bag"></i> المنتجات</a></li>
+                    <li><a href="#payment"><i class="fas fa-credit-card"></i> طرق الدفع</a></li>
+                    <li><a href="#deposit"><i class="fas fa-money-bill-wave"></i> الإيداع</a></li>
+                    <li><a href="#orders"><i class="fas fa-clipboard-list"></i> طلباتي</a></li>
+                    <li><a href="#support"><i class="fas fa-headset"></i> الدعم الفني</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>المساعدة</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                    <li><a href="#"><i class="fas fa-shipping-fast"></i> سياسة التوصيل</a></li>
+                    <li><a href="#"><i class="fas fa-exchange-alt"></i> سياسة الإرجاع</a></li>
+                    <li><a href="#"><i class="fas fa-lock"></i> سياسة الخصوصية</a></li>
+                    <li><a href="#"><i class="fas fa-file-contract"></i> شروط الخدمة</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>اتصل بنا</h3>
+                <ul class="footer-links">
+                    <li><a href="https://t.me/963995579613" target="_blank"><i class="fab fa-telegram"></i> تليجرام الدعم</a></li>
+                    <li><a href="tel:+963995579613"><i class="fas fa-phone"></i> +963995579613</a></li>
+                    <li><a href="mailto:aitkgames501@gmail.com"><i class="fas fa-envelope"></i> aitkgames501@gmail.com</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> دمشق، سوريا</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; 2025 نيكست ستور. تم التطوير من قبل AiGemas.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">AiGemas: </p>
+        </div>
+    </footer>
+
+    <!-- زر التليجرام العائم -->
+    <a href="https://t.me/963995579613" class="telegram-float" target="_blank">
+        <i class="fab fa-telegram"></i>
+    </a>
+
+    <!-- مودال سلة التسوق -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3 class="cart-title"><i class="fas fa-shopping-cart"></i> سلة التسوق</h3>
+                <button class="close-modal" id="closeCart">&times;</button>
+            </div>
+            
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">
+                    <div class="empty-cart-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <h4>سلة التسوق فارغة</h4>
+                    <p>لم تقم بإضافة أي منتجات إلى السلة بعد</p>
+                </div>
+            </div>
+            
+            <div class="cart-total">
+                <span>المجموع الكلي:</span>
+                <span id="cartTotal">0</span> <span>ليرة سورية</span>
+            </div>
+
+            <!-- رسالة الدفع في السلة -->
+            <div class="payment-instructions">
+                <h4><i class="fas fa-info-circle"></i> تعليمات الشراء</h4>
+                <ol>
+                    <li>اضغط على زر إتمام الشراء لفتح تليجرام</li>
+                    <li>قم بتحويل المبلغ إلى الرقم: <span class="payment-number">0995579613</span></li>
+                    <li>أرسل إشعار التحويل مع رقم الطلب</li>
+                    <li>سيتم إرسال المنتج خلال دقائق</li>
+                </ol>
+            </div>
+            
+            <div class="cart-actions">
+                <button class="btn btn-primary" id="checkoutButton">
+                    <i class="fas fa-money-bill-wave"></i> الانتقال إلى صفحة الإيداع
+                </button>
+                <button class="btn btn-secondary" id="continueShopping">
+                    <i class="fas fa-arrow-left"></i> متابعة التسوق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== بيانات المتجر الأساسية =====
+        const store = {
+            products: {
+                games: [
+                    {
+                        id: 1,
+                        name: "عملات ببجي 60 UC",
+                        category: "games",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "🎯",
+                        description: "60 عملة UC للعبة ببجي موبايل لشراء الصناديق والإكسسوارات الحصرية",
+                        stock: 50,
+                        apiId: "pubg_60"
+                    },
+                    {
+                        id: 2,
+                        name: "عملات ببجي 325 UC",
+                        category: "games",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "🎯",
+                        description: "325 عملة UC للعبة ببجي موبايل لشراء الصناديق والإكسسوارات الحصرية",
+                        stock: 40,
+                        apiId: "pubg_325"
+                    },
+                    {
+                        id: 3,
+                        name: "عملات ببجي 660 UC",
+                        category: "games",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "🎯",
+                        description: "660 عملة UC للعبة ببجي موبايل لشراء الصناديق والإكسسوارات الحصرية",
+                        stock: 35,
+                        apiId: "pubg_660"
+                    },
+                    {
+                        id: 4,
+                        name: "عملات ببجي 1800 UC",
+                        category: "games",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "🎯",
+                        description: "1800 عملة UC للعبة ببجي موبايل لشراء الصناديق والإكسسوارات الحصرية",
+                        stock: 25,
+                        apiId: "pubg_1800"
+                    },
+                    {
+                        id: 5,
+                        name: "عملات فري فاير 100 دايموند",
+                        category: "games",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "💎",
+                        description: "100 عملة دايموند للعبة فري فاير لشراء الإكسسوارات والأسلحة والمزيد",
+                        stock: 45,
+                        apiId: "freefire_100"
+                    },
+                    {
+                        id: 6,
+                        name: "عملات فري فاير 530 دايموند",
+                        category: "games",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "💎",
+                        description: "530 عملة دايموند للعبة فري فاير لشراء الإكسسوارات والأسلحة والمزيد",
+                        stock: 40,
+                        apiId: "freefire_510"
+                    },
+                    {
+                        id: 7,
+                        name: "عملات فري فاير 1060 دايموند",
+                        category: "games",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "💎",
+                        description: "1060 عملة دايموند للعبة فري فاير لشراء الإكسسوارات والأسلحة والمزيد",
+                        stock: 35,
+                        apiId: "freefire_1060"
+                    },
+                    {
+                        id: 8,
+                        name: "عملات فري فاير 2180 دايموند",
+                        category: "games",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "💎",
+                        description: "2180 عملة دايموند للعبة فري فاير لشراء الإكسسوارات والأسلحة والمزيد",
+                        stock: 30,
+                        apiId: "freefire_2180"
+                    }
+                ],
+                cards: [
+                    {
+                        id: 9,
+                        name: "بطاقة بلايستيشن 10 دولار",
+                        category: "cards",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "🎮",
+                        description: "بطاقة شحن PlayStation Store بقيمة 10 دولار لشراء الألعاب والمحتوى الرقمي",
+                        stock: 25,
+                        apiId: "ps_10"
+                    },
+                    {
+                        id: 10,
+                        name: "بطاقة بلايستيشن 20 دولار",
+                        category: "cards",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "🎮",
+                        description: "بطاقة شحن PlayStation Store بقيمة 20 دولار لشراء الألعاب والمحتوى الرقمي",
+                        stock: 20,
+                        apiId: "ps_20"
+                    },
+                    {
+                        id: 11,
+                        name: "بطاقة بلايستيشن 50 دولار",
+                        category: "cards",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "🎮",
+                        description: "بطاقة شحن PlayStation Store بقيمة 50 دولار لشراء الألعاب والمحتوى الرقمي",
+                        stock: 15,
+                        apiId: "ps_50"
+                    },
+                    {
+                        id: 12,
+                        name: "بطاقة Xbox 10 دولار",
+                        category: "cards",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "🎯",
+                        description: "بطاقة شحن Xbox Live بقيمة 10 دولار لشراء الألعاب والمحتوى الرقمي",
+                        stock: 22,
+                        apiId: "xbox_10"
+                    },
+                    {
+                        id: 13,
+                        name: "بطاقة Xbox 25 دولار",
+                        category: "cards",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "🎯",
+                        description: "بطاقة شحن Xbox Live بقيمة 25 دولار لشراء الألعاب والمحتوى الرقمي",
+                        stock: 18,
+                        apiId: "xbox_25"
+                    },
+                    {
+                        id: 14,
+                        name: "بطاقة Steam 20 دولار",
+                        category: "cards",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "💻",
+                        description: "بطاقة شحن Steam بقيمة 20 دولار لشراء الألعاب والمحتوى الرقمي",
+                        stock: 30,
+                        apiId: "steam_20"
+                    }
+                ],
+                apps: [
+                    {
+                        id: 15,
+                        name: "اشتراك يوتيوب بريميوم 1 شهر",
+                        category: "apps",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "📺",
+                        description: "اشتراك شهري في YouTube Premium لمشاهدة الفيديوهات بدون إعلانات وتحميل المحتوى",
+                        stock: 30,
+                        apiId: "youtube_1"
+                    },
+                    {
+                        id: 16,
+                        name: "اشتراك يوتيوب بريميوم 3 أشهر",
+                        category: "apps",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "📺",
+                        description: "اشتراك 3 أشهر في YouTube Premium لمشاهدة الفيديوهات بدون إعلانات وتحميل المحتوى",
+                        stock: 20,
+                        apiId: "youtube_3"
+                    },
+                    {
+                        id: 17,
+                        name: "اشتراك نتفليكس 1 شهر",
+                        category: "apps",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "🎬",
+                        description: "اشتراك شهري في منصة نتفليكس لمشاهدة الأفلام والمسلسلات الحصرية",
+                        stock: 25,
+                        apiId: "netflix_1"
+                    },
+                    {
+                        id: 18,
+                        name: "اشتراك نتفليكس 3 أشهر",
+                        category: "apps",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "🎬",
+                        description: "اشتراك 3 أشهر في منصة نتفليكس لمشاهدة الأفلام والمسلسلات الحصرية",
+                        stock: 15,
+                        apiId: "netflix_3"
+                    }
+                ],
+                balance: [
+                    {
+                        id: 19,
+                        name: "رصيد سيريتل 5,000 ليرة سورية",
+                        category: "balance",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "📱",
+                        description: "شحن رصيد فوري لشبكة سيريتل للهاتف المحمول بقيمة 5,000 ليرة سورية",
+                        stock: 50,
+                        apiId: "syr_5k"
+                    },
+                    {
+                        id: 20,
+                        name: "رصيد سيريتل 10,000 ليرة سورية",
+                        category: "balance",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "📱",
+                        description: "شحن رصيد فوري لشبكة سيريتل للهاتف المحمول بقيمة 10,000 ليرة سورية",
+                        stock: 50,
+                        apiId: "syr_10k"
+                    },
+                    {
+                        id: 21,
+                        name: "رصيد سيريتل 20,000 ليرة سورية",
+                        category: "balance",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "📱",
+                        description: "شحن رصيد فوري لشبكة سيريتل للهاتف المحمول بقيمة 20,000 ليرة سورية",
+                        stock: 40,
+                        apiId: "syr_20k"
+                    },
+                    {
+                        id: 22,
+                        name: "رصيد سيريتل 50,000 ليرة سورية",
+                        category: "balance",
+                        price: 0, // سيتم تحديثه من الAPI
+                        image: "📱",
+                        description: "شحن رصيد فوري لشبكة سيريتل للهاتف المحمول بقيمة 50,000 ليرة سورية",
+                        stock: 30,
+                        apiId: "syr_50k"
+                    }
+                ]
+            },
+            cart: JSON.parse(localStorage.getItem('nextStoreCart')) || [],
+            orders: JSON.parse(localStorage.getItem('nextStoreOrders')) || [],
+            selectedPayment: 'syr-tel',
+            currentOrder: null
+        };
+
+        // ===== إعدادات الAPI =====
+        const API_CONFIG = {
+            // يمكنك تغيير هذا الرابط ليربط بمتجرك الحقيقي
+            baseUrl: "https://jsonplaceholder.typicode.com",
+            // أو استخدم رابط وهمي للاختبار
+            // baseUrl: "https://your-store-api.com",
+            
+            // مفتاح API الخاص بك (يمكنك إضافته هنا)
+            apiKey: "your_api_key_here",
+            
+            // دالة محاكاة للأسعار (يمكن استبدالها باتصال حقيقي بالAPI)
+            mockPrices: {
+                "pubg_60": 13000,
+                "pubg_325": 55000,
+                "pubg_660": 110000,
+                "pubg_1800": 270000,
+                "freefire_100": 13500,
+                "freefire_510" : 60000,
+                "freefire_1060": 120000,
+                "freefire_2180": 100000,
+                "ps_10": 25000,
+                "ps_20": 50000,
+                "ps_50": 125000,
+                "xbox_10": 24000,
+                "xbox_25": 60000,
+                "steam_20": 48000,
+                "youtube_1": 25000,
+                "youtube_3": 70000,
+                "netflix_1": 40000,
+                "netflix_3": 110000,
+                "syr_5k": 5000,
+                "syr_10k": 10000,
+                "syr_20k": 20000,
+                "syr_50k": 50000
+            }
+        };
+
+        // ===== تهيئة المتجر =====
+        async function initStore() {
+            // عرض مؤشر التحميل
+            document.getElementById('loadingSpinner').style.display = 'block';
+            
+            try {
+                // جلب الأسعار من الAPI
+                await fetchPricesFromAPI();
+                
+                // إخفاء مؤشر التحميل
+                document.getElementById('loadingSpinner').style.display = 'none';
+                
+                // عرض المنتجات
+                renderProducts();
+                renderOrders();
+                updateCartUI();
+                setupEventListeners();
+            } catch (error) {
+                console.error('خطأ في تحميل الأسعار:', error);
+                document.getElementById('loadingSpinner').innerHTML = `
+                    <div style="color: var(--danger);">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>حدث خطأ في تحميل الأسعار. يرجى تحديث الصفحة.</p>
+                        <button class="btn btn-primary" onclick="initStore()">إعادة المحاولة</button>
+                    </div>
+                `;
+            }
+        }
+
+        // ===== جلب الأسعار من الAPI =====
+        async function fetchPricesFromAPI() {
+            // محاكاة اتصال بالAPI (يمكن استبدالها باتصال حقيقي)
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    try {
+                        // محاكاة استجابة الAPI
+                        const mockResponse = API_CONFIG.mockPrices;
+                        
+                        // تحديث أسعار المنتجات
+                        for (const category in store.products) {
+                            store.products[category].forEach(product => {
+                                if (mockResponse[product.apiId]) {
+                                    product.price = mockResponse[product.apiId];
+                                }
+                            });
+                        }
+                        
+                        resolve(mockResponse);
+                    } catch (error) {
+                        reject(error);
+                    }
+                }, 1500); // محاكاة وقت الاستجابة
+            });
+            
+            // مثال على اتصال حقيقي بالAPI (يمكن تفعيله لاحقاً):
+            /*
+            try {
+                const response = await fetch(`${API_CONFIG.baseUrl}/prices`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${API_CONFIG.apiKey}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error('فشل في جلب البيانات من الAPI');
+                }
+                
+                const prices = await response.json();
+                
+                // تحديث أسعار المنتجات
+                for (const category in store.products) {
+                    store.products[category].forEach(product => {
+                        if (prices[product.apiId]) {
+                            product.price = prices[product.apiId];
+                        }
+                    });
+                }
+                
+                return prices;
+            } catch (error) {
+                console.error('خطأ في الاتصال بالAPI:', error);
+                throw error;
+            }
+            */
+        }
+
+        // ===== عرض المنتجات =====
+        function renderProducts() {
+            // عرض منتجات الألعاب
+            const gamesGrid = document.getElementById('gamesGrid');
+            gamesGrid.innerHTML = store.products.games.map(product => `
+                <div class="product-card fade-in">
+                    ${product.stock < 10 ? '<div class="product-badge">كمية محدودة</div>' : ''}
+                    <div class="product-image">
+                        ${product.image}
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-meta">
+                            <div class="product-price">${formatCurrency(product.price)} ليرة سورية</div>
+                            <div class="product-stock">${product.stock} متوفر</div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-sm" onclick="addToCart(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+                                <i class="fas fa-cart-plus"></i> إضافة للسلة
+                            </button>
+                            <button class="btn btn-secondary btn-sm" onclick="buyNow(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+                                <i class="fas fa-bolt"></i> شراء سريع
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // عرض منتجات البطاقات
+            const cardsGrid = document.getElementById('cardsGrid');
+            cardsGrid.innerHTML = store.products.cards.map(product => `
+                <div class="product-card fade-in">
+                    ${product.stock < 10 ? '<div class="product-badge">كمية محدودة</div>' : ''}
+                    <div class="product-image">
+                        ${product.image}
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-meta">
+                            <div class="product-price">${formatCurrency(product.price)} ليرة سورية</div>
+                            <div class="product-stock">${product.stock} متوفر</div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-sm" onclick="addToCart(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+                                <i class="fas fa-cart-plus"></i> إضافة للسلة
+                            </button>
+                            <button class="btn btn-secondary btn-sm" onclick="buyNow(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+                                <i class="fas fa-bolt"></i> شراء سريع
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // عرض منتجات التطبيقات
+            const appsGrid = document.getElementById('appsGrid');
+            appsGrid.innerHTML = store.products.apps.map(product => `
+                <div class="product-card fade-in">
+                    ${product.stock < 10 ? '<div class="product-badge">كمية محدودة</div>' : ''}
+                    <div class="product-image">
+                        ${product.image}
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-meta">
+                            <div class="product-price">${formatCurrency(product.price)} ليرة سورية</div>
+                            <div class="product-stock">${product.stock} متوفر</div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-sm" onclick="addToCart(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+                                <i class="fas fa-cart-plus"></i> إضافة للسلة
+                            </button>
+                            <button class="btn btn-secondary btn-sm" onclick="buyNow(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+                                <i class="fas fa-bolt"></i> شراء سريع
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // عرض منتجات شحن الرصيد
+            const balanceGrid = document.getElementById('balanceGrid');
+            balanceGrid.innerHTML = store.products.balance.map(product => `
+                <div class="product-card fade-in">
+                    ${product.stock < 10 ? '<div class="product-badge">كمية محدودة</div>' : ''}
+                    <div class="product-image">
+                        ${product.image}
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-meta">
+                            <div class="product-price">${formatCurrency(product.price)} ليرة سورية</div>
+                            <div class="product-stock">${product.stock} متوفر</div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-sm" onclick="addToCart(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+                                <i class="fas fa-cart-plus"></i> إضافة للسلة
+                            </button>
+                            <button class="btn btn-secondary btn-sm" onclick="buyNow(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+                                <i class="fas fa-bolt"></i> شراء سريع
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===== إيجاد المنتج حسب المعرف =====
+        function findProductById(id) {
+            for (const category in store.products) {
+                const product = store.products[category].find(p => p.id === id);
+                if (product) return product;
+            }
+            return null;
+        }
+
+        // ===== عرض الطلبات =====
+        function renderOrders() {
+            const ordersGrid = document.getElementById('ordersGrid');
+            
+            if (store.orders.length === 0) {
+                ordersGrid.innerHTML = `
+                    <div class="empty-cart" style="grid-column: 1 / -1;">
+                        <div class="empty-cart-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h4>لا توجد طلبات</h4>
+                        <p>لم تقم بإجراء أي طلبات حتى الآن</p>
+                    </div>
+                `;
+                return;
+            }
+
+            ordersGrid.innerHTML = store.orders.map(order => `
+                <div class="order-card fade-in">
+                    <div class="order-header">
+                        <div class="order-id">${order.id}</div>
+                        <div class="order-status">${order.status === 'completed' ? 'مكتمل' : 'قيد المعالجة'}</div>
+                    </div>
+                    <div class="order-details">
+                        ${order.items.map(item => `
+                            <div class="order-item">
+                                <span>${item.name}</span>
+                                <span>${item.quantity} × ${formatCurrency(item.price)} ليرة سورية</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="order-total">
+                        <span>المجموع:</span>
+                        <span>${formatCurrency(order.total)} ليرة سورية</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===== إدارة سلة التسوق =====
+        function addToCart(productId) {
+            const product = findProductById(productId);
+            if (!product || product.stock === 0) {
+                showNotification('المنتج غير متوفر', 'error');
+                return;
+            }
+
+            const existingItem = store.cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                if (existingItem.quantity >= product.stock) {
+                    showNotification('الكمية المتاحة غير كافية', 'warning');
+                    return;
+                }
+                existingItem.quantity += 1;
+            } else {
+                store.cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+
+            saveCart();
+            updateCartUI();
+            showNotification('تمت إضافة المنتج إلى السلة');
+        }
+
+        function removeFromCart(productId) {
+            store.cart = store.cart.filter(item => item.id !== productId);
+            saveCart();
+            updateCartUI();
+            showNotification('تمت إزالة المنتج من السلة');
+        }
+
+        function updateQuantity(productId, change) {
+            const item = store.cart.find(item => item.id === productId);
+            if (!item) return;
+
+            const product = findProductById(productId);
+            const newQuantity = item.quantity + change;
+
+            if (newQuantity <= 0) {
+                removeFromCart(productId);
+                return;
+            }
+
+            if (newQuantity > product.stock) {
+                showNotification('الكمية المتاحة غير كافية', 'warning');
+                return;
+            }
+
+            item.quantity = newQuantity;
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            updateCartCount();
+            updateCartItems();
+            updateCartTotal();
+        }
+
+        function updateCartCount() {
+            const cartCount = document.querySelector('.cart-count');
+            const totalItems = store.cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        function updateCartItems() {
+            const cartItems = document.getElementById('cartItems');
+            
+            if (store.cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon"><i class="fas fa-shopping-cart"></i></div>
+                        <h4>سلة التسوق فارغة</h4>
+                        <p>لم تقم بإضافة أي منتجات إلى السلة بعد</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cartItems.innerHTML = store.cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4 class="cart-item-name">${item.name}</h4>
+                        <div class="cart-item-price">${formatCurrency(item.price)} ليرة سورية</div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${item.id})">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateCartTotal() {
+            const cartTotal = document.getElementById('cartTotal');
+            const total = store.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = formatCurrency(total);
+        }
+
+        function saveCart() {
+            localStorage.setItem('nextStoreCart', JSON.stringify(store.cart));
+        }
+
+        function saveOrders() {
+            localStorage.setItem('nextStoreOrders', JSON.stringify(store.orders));
+        }
+
+        // ===== عملية الشراء =====
+        function buyNow(productId) {
+            // إفراغ السلة أولاً
+            store.cart = [];
+            
+            // إضافة المنتج المطلوب فقط
+            addToCart(productId);
+            
+            // الانتقال إلى صفحة الإيداع
+            toggleCart();
+            window.location.href = '#deposit';
+            showDepositPage();
+        }
+
+        function checkout() {
+            if (store.cart.length === 0) {
+                showNotification('السلة فارغة', 'warning');
+                return;
+            }
+
+            // الانتقال إلى صفحة الإيداع
+            toggleCart();
+            window.location.href = '#deposit';
+            showDepositPage();
+        }
+
+        function showDepositPage() {
+            // تحديث تفاصيل الطلب في صفحة الإيداع
+            updateDepositOrderDetails();
+        }
+
+        function updateDepositOrderDetails() {
+            const depositOrderItems = document.getElementById('depositOrderItems');
+            const depositOrderTotal = document.getElementById('depositOrderTotal');
+            
+            if (store.cart.length === 0) {
+                depositOrderItems.innerHTML = '<p>لا توجد منتجات في السلة</p>';
+                depositOrderTotal.textContent = '0';
+                return;
+            }
+            
+            depositOrderItems.innerHTML = store.cart.map(item => `
+                <div class="summary-item">
+                    <span>${item.name} (${item.quantity}x)</span>
+                    <span>${formatCurrency(item.price * item.quantity)} ليرة سورية</span>
+                </div>
+            `).join('');
+            
+            const total = store.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            depositOrderTotal.textContent = formatCurrency(total);
+        }
+
+        function confirmDeposit() {
+            const transactionId = document.getElementById('transactionId').value;
+            const userPhone = document.getElementById('userPhone').value;
+            
+            if (!transactionId || !userPhone) {
+                showNotification('يرجى ملء جميع الحقول المطلوبة', 'warning');
+                return;
+            }
+            
+            // الانتقال إلى الخطوة الثانية
+            document.getElementById('depositStep1').style.display = 'none';
+            document.getElementById('depositStep2').style.display = 'block';
+            
+            // تحديث الخطوات
+            document.querySelectorAll('.deposit-step')[0].classList.remove('step-active');
+            document.querySelectorAll('.deposit-step')[1].classList.add('step-active');
+            
+            // تحديث تفاصيل الطلب المؤكد
+            updateConfirmedOrderDetails(transactionId, userPhone);
+        }
+
+        function updateConfirmedOrderDetails(transactionId, userPhone) {
+            const confirmedOrderItems = document.getElementById('confirmedOrderItems');
+            const confirmedOrderTotal = document.getElementById('confirmedOrderTotal');
+            const confirmedTransactionId = document.getElementById('confirmedTransactionId');
+            const confirmedUserPhone = document.getElementById('confirmedUserPhone');
+            const confirmedOrderId = document.getElementById('confirmedOrderId');
+            
+            // إنشاء رقم طلب فريد
+            const orderId = 'Aig' + Date.now().toString().slice(-6);
+            
+            confirmedOrderItems.innerHTML = store.cart.map(item => `
+                <div class="summary-item">
+                    <span>${item.name} (${item.quantity}x)</span>
+                    <span>${formatCurrency(item.price * item.quantity)} ليرة سورية</span>
+                </div>
+            `).join('');
+            
+            const total = store.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            confirmedOrderTotal.textContent = formatCurrency(total);
+            
+            confirmedTransactionId.textContent = transactionId;
+            confirmedUserPhone.textContent = userPhone;
+            confirmedOrderId.textContent = orderId;
+            
+            // حفظ الطلب
+            const order = {
+                id: orderId,
+                items: [...store.cart],
+                total: total,
+                date: new Date().toISOString(),
+                status: 'pending',
+                paymentMethod: store.selectedPayment,
+                transactionId: transactionId,
+                userPhone: userPhone
+            };
+            
+            store.orders.push(order);
+            saveOrders();
+            
+            // حفظ الطلب الحالي
+            store.currentOrder = order;
+        }
+
+        function completeOrder() {
+            if (!store.currentOrder) {
+                showNotification('لا يوجد طلب حالي', 'error');
+                return;
+            }
+            
+            // إنشاء رسالة الطلب
+            let orderMessage = `🛒 طلب جديد - ${store.currentOrder.id}\n\n`;
+            orderMessage += `المجموع: ${formatCurrency(store.currentOrder.total)} ليرة سورية\n`;
+            orderMessage += `طريقة الدفع: ${store.selectedPayment === 'syr-tel' ? 'سيريتل كاش' : store.selectedPayment === 'sham' ? 'شام كاش' : 'تليجرام'}\n`;
+            orderMessage += `رقم العملية: ${store.currentOrder.transactionId}\n`;
+            orderMessage += `رقم الهاتف: ${store.currentOrder.userPhone}\n\n`;
+            orderMessage += `المنتجات:\n`;
+            
+            store.currentOrder.items.forEach(item => {
+                orderMessage += `- ${item.name} (${item.quantity}x) = ${formatCurrency(item.price * item.quantity)} ليرة سورية\n`;
+            });
+            
+            // ترميز الرسالة للرابط
+            const encodedMessage = encodeURIComponent(orderMessage);
+            
+            // فتح تليجرام مع الرسالة المعدة مسبقاً
+            const telegramUrl = `https://t.me/963995579613?text=${encodedMessage}`;
+            window.open(telegramUrl, '_blank');
+            
+            showNotification('تم فتح تليجرام لإرسال تفاصيل الطلب', 'info');
+            
+            // تفريغ السلة بعد تأخير
+            setTimeout(() => {
+                store.cart = [];
+                saveCart();
+                updateCartUI();
+                renderOrders();
+            }, 3000);
+        }
+
+        function backToStep1() {
+            document.getElementById('depositStep1').style.display = 'block';
+            document.getElementById('depositStep2').style.display = 'none';
+            
+            // تحديث الخطوات
+            document.querySelectorAll('.deposit-step')[1].classList.remove('step-active');
+            document.querySelectorAll('.deposit-step')[0].classList.add('step-active');
+        }
+
+        function cancelDeposit() {
+            window.location.href = '#products';
+        }
+
+        // ===== تبديل الأقسام =====
+        function switchCategory(category) {
+            // إخفاء جميع الأقسام
+            document.querySelectorAll('.category-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // إظهار القسم المطلوب
+            document.getElementById(`${category}-content`).classList.add('active');
+            
+            // تحديث التبويبات النشطة
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelector(`.category-tab[data-category="${category}"]`).classList.add('active');
+        }
+
+        // ===== أدوات مساعدة =====
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('ar-SY').format(amount);
+        }
+
+        function selectPayment(method) {
+            store.selectedPayment = method;
+            showNotification(`تم اختيار طريقة الدفع: ${method === 'syr-tel' ? 'سيريتل كاش' : method === 'sham' ? 'شام كاش' : 'تليجرام'}`);
+        }
+
+        function toggleCart() {
+            const cartModal = document.getElementById('cartModal');
+            cartModal.style.display = cartModal.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function showNotification(message, type = 'success') {
+            // إنشاء عنصر الإشعار
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                ${message}
+            `;
+            
+            // إضافة الأنماط
+            notification.style.cssText = `
+                position: fixed;
+                top: 120px;
+                right: 2rem;
+                background: ${type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--danger)' : type === 'warning' ? 'var(--warning)' : 'var(--primary)'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 50px;
+                box-shadow: var(--shadow-lg);
+                z-index: 3000;
+                transform: translateX(120%);
+                transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 0.7rem;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // عرض الإشعار
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // إخفاء الإشعار بعد 4 ثوانٍ
+            setTimeout(() => {
+                notification.style.transform = 'translateX(120%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 4000);
+        }
+
+        // ===== إعداد مستمعي الأحداث =====
+        function setupEventListeners() {
+            // فتح وإغلاق سلة التسوق
+            document.getElementById('cartButton').addEventListener('click', toggleCart);
+            document.getElementById('closeCart').addEventListener('click', toggleCart);
+            document.getElementById('continueShopping').addEventListener('click', toggleCart);
+            
+            // إتمام الشراء
+            document.getElementById('checkoutButton').addEventListener('click', checkout);
+            
+            // إغلاق المودال عند النقر خارج المحتوى
+            document.getElementById('cartModal').addEventListener('click', (e) => {
+                if (e.target.id === 'cartModal') {
+                    toggleCart();
+                }
+            });
+            
+            // تأكيد الإيداع
+            document.getElementById('confirmDeposit').addEventListener('click', confirmDeposit);
+            
+            // إلغاء الإيداع
+            document.getElementById('cancelDeposit').addEventListener('click', cancelDeposit);
+            
+            // إتمام الطلب
+            document.getElementById('completeOrder').addEventListener('click', completeOrder);
+            
+            // العودة للخطوة السابقة
+            document.getElementById('backToStep1').addEventListener('click', backToStep1);
+            
+            // تبديل الأقسام
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const category = tab.getAttribute('data-category');
+                    switchCategory(category);
+                });
+            });
+            
+            // تأثير التمرير على الهيدر
+            window.addEventListener('scroll', function() {
+                const header = document.getElementById('header');
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // تأثير الظهور عند التمرير
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            fadeElements.forEach(el => observer.observe(el));
+
+            // تحريك سلس للروابط
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // ===== تهيئة المتجر عند تحميل الصفحة =====
+        document.addEventListener('DOMContentLoaded', initStore);
+    </script>
+</body>
+</html>
